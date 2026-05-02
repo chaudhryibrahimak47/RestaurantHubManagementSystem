@@ -1,0 +1,175 @@
+===================================
+RESTAURANTHUB - QUICK START GUIDE
+===================================
+
+COMPILATION:
+-----------
+1. Open terminal in RestaurantHub-CLI folder
+2. Run: make
+3. Run: ./RestaurantHub (or RestaurantHub.exe on Windows)
+
+LOGIN CREDENTIALS:
+-----------------
+Username: admin     Password: admin123    (Menu & Recipe Management)
+Username: waiter    Password: waiter123   (Orders & Waitlist)
+Username: chef      Password: chef123     (Kitchen Operations)
+Username: cashier   Password: cashier123  (Payments)
+
+TESTING WORKFLOW:
+----------------
+
+Step 1: LOGIN AS ADMIN
+-----------------------
+- Username: admin
+- Password: admin123
+- Select: 1 (Menu Management)
+- Select: 1 (Add Menu Item)
+- Add some items:
+  * Name: Burger, Price: 12.99, Category: Main, Prep: 15
+  * Name: Pizza, Price: 18.50, Category: Main, Prep: 20
+  * Name: Salad, Price: 8.99, Category: Appetizer, Prep: 5
+  * Name: Fries, Price: 4.99, Category: Side, Prep: 10
+- Back to main menu
+- Select: 2 (Recipe Management)
+- Select: 1 (Create Recipe)
+  * Menu Item ID: 1 (Burger)
+  * Recipe Name: Classic Burger Recipe
+- Select: 2 (Add Step)
+  * Menu Item ID: 1
+  * Step Name: Prepare Patty
+  * Duration: 5
+- Select: 2 (Add Step)
+  * Menu Item ID: 1
+  * Step Name: Grill Patty
+  * Duration: 8
+- Select: 2 (Add Step)
+  * Menu Item ID: 1
+  * Step Name: Assemble Burger
+  * Duration: 2
+- Select: 3 (Add Dependency)
+  * From: Prepare Patty
+  * To: Grill Patty
+- Select: 3 (Add Dependency)
+  * From: Grill Patty
+  * To: Assemble Burger
+- Select: 4 (View Workflow) - See the DAG visualization!
+- Logout
+
+Step 2: LOGIN AS WAITER
+-----------------------
+- Username: waiter
+- Password: waiter123
+- Select: 1 (Manage Waitlist)
+- Select: 1 (Add Customer)
+  * Name: John Smith, Party Size: 4
+  * Name: Jane Doe, Party Size: 2
+- Select: 4 (View All) - See circular list
+- Select: 3 (Rotate View) - Rotate through customers
+- Select: 2 (Seat Next) - Seat John Smith
+- Back to main menu
+- Select: 2 (Take Order)
+  * Table Number: 5
+  * 1 (Search Menu) - View all items
+  * 2 (Add Item to Cart)
+    - Item ID: 1 (Burger)
+    - Quantity: 2
+  * 2 (Add Item to Cart)
+    - Item ID: 4 (Fries)
+    - Quantity: 1
+  * 3 (View Cart) - See order
+  * 4 (Undo) - Test undo/redo
+  * 5 (Redo)
+  * 6 (Submit Order) - Order goes to DLL and Queue!
+- Logout
+
+Step 3: LOGIN AS CHEF
+---------------------
+- Username: chef
+- Password: chef123
+- Select: 1 (View Kitchen Queue) - See FIFO queue
+- Select: 2 (Process Next Order)
+  * See order details from DLL
+  * See recipe workflow (DAG) with topological sort
+  * See total cooking time (Critical path)
+  * Press 1 to mark ready
+- Logout
+
+Step 4: LOGIN AS CASHIER
+------------------------
+- Username: cashier
+- Password: cashier123
+- Select: 1 (Process Payment)
+  * Table Number: 5
+  * See bill with tax calculation
+  * Enter amount paid: 35.00
+  * See change
+  * Transaction stored in Stack!
+- Select: 2 (View History) - See recent transactions (LIFO)
+- Select: 3 (View Daily Total)
+- Logout
+
+Step 5: LOGIN AS ADMIN (Reports)
+--------------------------------
+- Username: admin
+- Password: admin123
+- Select: 3 (View Reports)
+  * See total active orders
+  * See total revenue
+  * See daily revenue
+- Logout
+
+Type 'exit' as username to quit
+
+DATA STRUCTURES IN ACTION:
+-------------------------
+✓ HashMap - Fast menu item lookup (O(1))
+✓ BST - Price range filtering
+✓ DAG - Recipe workflow with dependencies
+✓ Topological Sort - Cooking sequence
+✓ Critical Path - Total cooking time
+✓ Doubly Linked List - Active orders (forward/backward)
+✓ Circular Linked List - Customer waitlist (rotation)
+✓ Stack - Undo/Redo operations
+✓ Stack - Transaction history (LIFO)
+✓ Queue - Kitchen orders (FIFO)
+
+FILE PERSISTENCE:
+----------------
+All data auto-saves to data/ folder:
+- menu.dat
+- orders.dat
+- waitlist.dat
+- recipes.dat
+- transactions.dat
+
+Exit and restart to see data persistence!
+
+TIPS:
+-----
+- Create multiple orders to see DLL navigation
+- Try undo/redo multiple times
+- Add dependencies to see DAG critical path
+- Process multiple transactions to see Stack operations
+- Add multiple customers to see circular list rotation
+
+TROUBLESHOOTING:
+---------------
+- If compilation fails, ensure g++ is installed
+- Run: g++ --version
+- Make sure you're in RestaurantHub-CLI directory
+- Delete data/*.dat files to reset all data
+
+DEMO PRESENTATION TIPS:
+----------------------
+1. Show menu HashMap operations (add, search, filter)
+2. Demonstrate recipe DAG with topological sort
+3. Show waiter taking order with undo/redo (Stack)
+4. Display kitchen queue (FIFO Queue)
+5. Navigate active orders (DLL forward/backward)
+6. Show waitlist rotation (Circular LL)
+7. Process payment and show transaction stack
+8. Display all reports
+9. Exit and restart to show persistence!
+
+===================================
+
