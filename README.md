@@ -1,149 +1,103 @@
-# RestaurantHub - CLI Version
+# Restaurant Hub – Restaurant Management System
 
-A comprehensive restaurant management system demonstrating various data structures implementation.
+## Overview
 
-## Data Structures Used
+Restaurant Hub is a comprehensive restaurant management system developed in C++ as a Data Structures semester project. The project demonstrates the practical implementation of core data structures by solving real-world restaurant workflow problems through both CLI and GUI-based applications.
 
-- **Hybrid HashMap with BST**: Menu item storage and search
-- **DAG (Directed Acyclic Graph)**: Recipe workflow and dependencies
-- **Doubly Linked List**: Active orders management
-- **Circular Linked List**: Customer waitlist
-- **Stack**: Undo/Redo operations and transaction history
-- **Queue**: Kitchen order processing (FIFO)
+The system manages complete restaurant operations including customer waitlists, menu handling, kitchen order processing, undo/redo functionality, recipe workflows, billing, and transaction management.
 
-## Project Structure
+## Features
 
-```
-RestaurantHub-CLI/
-├── DataStructures/       # Core data structure implementations
-│   ├── HybridHashMap.h
-│   ├── DAG.h
-│   ├── DoublyLinkedList.h
-│   ├── CircularLinkedList.h
-│   ├── Stack.h
-│   └── Queue.h
-├── Models/              # Data models
-│   ├── MenuItem.h
-│   ├── Order.h
-│   ├── Recipe.h
-│   ├── Customer.h
-│   └── Transaction.h
-├── Managers/            # Business logic
-│   ├── MenuManager.h
-│   ├── OrderManager.h
-│   ├── WaitlistManager.h
-│   ├── RecipeManager.h
-│   ├── TransactionManager.h
-│   └── FileManager.h
-├── CLI/                 # User interfaces
-│   ├── AdminInterface.h
-│   ├── WaiterInterface.h
-│   ├── ChefInterface.h
-│   └── CashierInterface.h
-├── data/                # Data files (auto-created)
-└── main.cpp            # Main entry point
-```
+### Core Functionalities
 
-## Compilation
+* Customer Waitlist Management
+* Menu Item Storage & Searching
+* Order Creation & Modification
+* Undo/Redo Operations
+* Kitchen Queue Processing
+* Recipe Workflow Management
+* Billing & Payment Processing
+* Transaction History Tracking
+* Role-Based Authentication System
 
-### Using Make (Recommended for MinGW)
-```bash
-make
-```
+### User Roles
 
-### Using CMake
-```bash
-mkdir build
-cd build
-cmake ..
-cmake --build .
-```
+* **Admin** → Menu & Recipe Management
+* **Waiter** → Waitlist & Order Handling
+* **Chef** → Kitchen Queue Processing
+* **Cashier** → Billing & Transactions
 
-### Direct Compilation
-```bash
-g++ -std=c++14 -I. -IDataStructures -IModels -IManagers -ICLI -o RestaurantHub main.cpp
-```
+### Interfaces
 
-## Running the Application
+* CLI-Based Application
+* GUI-Based Application using wxWidgets
 
-```bash
-./RestaurantHub
-```
+## Data Structures Implemented
 
-On Windows:
-```bash
-RestaurantHub.exe
-```
+| Data Structure       | Purpose                             |
+| -------------------- | ----------------------------------- |
+| Hybrid HashMap + BST | Fast menu searching & range queries |
+| Doubly Linked List   | Active order management             |
+| Circular Linked List | Customer waitlist rotation          |
+| Stack                | Undo/Redo & transaction history     |
+| Queue                | FIFO kitchen order processing       |
 
-## Default Login Credentials
+## Technologies Used
 
-| Role     | Username | Password   |
-|----------|----------|------------|
-| Admin    | admin    | admin123   |
-| Waiter   | waiter   | waiter123  |
-| Chef     | chef     | chef123    |
-| Cashier  | cashier  | cashier123 |
+* C++
+* wxWidgets
+* Object-Oriented Programming
+* File Handling
+* Data Structures & Algorithms
 
-## Features by Role
+## Key Concepts Applied
 
-### Admin
-- Add/Edit/Delete menu items (HashMap + BST)
-- Search items by ID (O(1) average)
-- Filter by price range
-- Create recipes with step dependencies (DAG)
-- View cooking workflow (Topological sort)
-- View reports (orders, revenue)
+* FIFO Queue Processing
+* LIFO Undo/Redo Mechanism
+* Efficient Search & Range Queries
+* Role-Based Workflow Design
+* Persistent Data Storage
+* Modular System Architecture
 
-### Waiter
-- Manage customer waitlist (Circular Linked List)
-- Take orders with undo/redo support (Stack)
-- Submit orders to kitchen (Queue)
-- View active orders (Doubly Linked List)
+## Project Workflow
 
-### Chef
-- View kitchen order queue (FIFO Queue)
-- Process orders
-- View recipe workflows (DAG visualization)
-- Mark orders complete
+The system simulates a complete restaurant lifecycle:
 
-### Cashier
-- Process payments
-- Generate receipts
-- View transaction history (Stack - LIFO)
-- Calculate daily/total revenue
+1. Customer joins waitlist
+2. Waiter creates order
+3. Chef processes kitchen queue
+4. Cashier generates bill
+5. Transactions stored in history
 
-## Data Persistence
+## Future Improvements
 
-All data is automatically saved to the `data/` folder:
-- `menu.dat` - Menu items
-- `orders.dat` - Active orders
-- `waitlist.dat` - Customer waitlist
-- `recipes.dat` - Recipe workflows
-- `transactions.dat` - Payment history
+* Online Ordering System
+* Database Integration
+* Inventory Management
+* Multi-Branch Network Support
+* Mobile Application
+* Advanced Analytics Dashboard
 
-Data is loaded on startup and saved on exit.
+## Learning Outcomes
 
-## Sample Workflow
+This project strengthened my understanding of:
 
-1. **Admin**: Add menu items and create recipes
-2. **Waiter**: Add customers to waitlist, seat them, take orders
-3. **Chef**: Process orders from queue, view recipes, mark complete
-4. **Cashier**: Process payments, generate receipts
+* Practical Data Structure Implementation
+* Object-Oriented Design
+* GUI Development in C++
+* System Architecture Design
+* Workflow Automation
+* Problem Solving Using Algorithms
 
-## Notes
+## Contributors
 
-- This is the CLI version designed to be easily extended with wxWidgets GUI
-- All data structures are implemented from scratch (no STL containers for core DS)
-- File I/O handles data persistence
-- Simple authentication system included
+* Chaudhry Ibrahim Asad Khan
+* M Fezan Riaz Chaudhry
+* Syed Sajjad
+* M Abubakar
 
-## Future: GUI Version
+## Project Status
 
-The GUI version with wxWidgets will be in the `RestaurantHub-GUI` folder, reusing the same core components.
+Completed as part of the Data Structures Lab course at Air University Islamabad.
 
-## Requirements
-
-- C++14 or higher
-- MinGW-w64 (Windows) or GCC (Linux/Mac)
-- CMake 3.10+ (optional)
-
+Project report reference: 
